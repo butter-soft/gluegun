@@ -1,18 +1,18 @@
-# Expo Module
+# Expo 모듈
 
-Expo package 위치:
+Expo 패키지 위치:
 
 ```text
 packages/expo
 ```
 
-Package identity:
+패키지 ID:
 
 ```text
 @bvtter/gluegun
 ```
 
-Native module name:
+Native module 이름:
 
 ```text
 Gluegun
@@ -24,7 +24,7 @@ JavaScript view component:
 GluegunUnityView
 ```
 
-## Expo App에 설치
+## Expo 앱에 설치
 
 workspace 개발에서는 다음 dependency를 사용합니다:
 
@@ -107,7 +107,7 @@ await sendUnityMessage({
 
 Unity sample은 `GluegunMessageReceiver`로 이 메시지를 받습니다. Bidirectional JSON envelope messaging은 Android/iOS 모두 검증되었습니다.
 
-## Plugin Build
+## 플러그인 빌드
 
 config plugin은 TypeScript로 작성하고, Expo CLI runtime loading을 위해 JavaScript로 컴파일합니다.
 

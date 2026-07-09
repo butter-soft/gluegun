@@ -9,7 +9,7 @@ iOS는 `examples/unity-sender`와 `examples/expo-host`로 검증되었습니다.
 - 빌드된 `UnityFramework.framework`
 - 준비된 Unity `Data` directory
 
-## Unity Export
+## Unity 내보내기
 
 Unity Editor에서 iOS project를 다음 경로로 export합니다:
 
@@ -17,9 +17,9 @@ Unity Editor에서 iOS project를 다음 경로로 export합니다:
 examples/expo-host/unity-export/ios
 ```
 
-## UnityFramework Build
+## UnityFramework 빌드
 
-exported Xcode project를 엽니다:
+export된 Xcode project를 엽니다:
 
 ```text
 examples/expo-host/unity-export/ios/Unity-iPhone.xcodeproj
@@ -44,9 +44,9 @@ examples/expo-host/unity-export/ios/Data
 
 ## UnityFramework 준비
 
-iOS는 Expo prebuild 전에 Unity build output을 준비해야 합니다. Expo prebuild가 CocoaPods install을 실행하고, CocoaPods가 그 시점에 존재하는 `unity-build/ios` 파일을 기준으로 copy phase를 생성하기 때문입니다.
+iOS는 Expo prebuild 전에 Unity 빌드 결과물을 준비해야 합니다. Expo prebuild가 CocoaPods install을 실행하고, CocoaPods가 그 시점에 존재하는 `unity-build/ios` 파일을 기준으로 copy phase를 생성하기 때문입니다.
 
-repository root에서 실행합니다:
+저장소 root에서 실행합니다:
 
 ```bash
 pnpm --filter expo-host run prepare-unity:ios
@@ -75,7 +75,7 @@ unity.pong: hello from expo-host
 
 Expo host overlay에 표시됩니다.
 
-## Artifact 정책
+## 산출물 정책
 
 commit하지 않습니다:
 

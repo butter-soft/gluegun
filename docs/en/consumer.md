@@ -1,4 +1,4 @@
-# Consumer App Flow
+# Expo App Integration
 
 Use app-owned Unity build output paths. Do not copy Unity build outputs into `node_modules/@bvtter/gluegun`.
 

@@ -1,6 +1,6 @@
-# Troubleshooting
+# 문제 해결
 
-## Android minSdkVersion Error
+## Android minSdkVersion 오류
 
 Error:
 
@@ -10,7 +10,7 @@ uses-sdk:minSdkVersion 24 cannot be smaller than version 26 declared in library 
 
 해결: Gluegun config plugin을 켠 뒤 Expo prebuild를 다시 실행합니다. Android integration이 켜져 있으면 plugin이 `android.minSdkVersion`을 최소 26으로 올립니다.
 
-## Missing Unity AAR
+## Unity AAR을 찾을 수 없음
 
 Error:
 
@@ -18,7 +18,7 @@ Error:
 Missing Unity AAR input
 ```
 
-해결: exported Unity library를 먼저 빌드합니다. exported Android project를 Android Studio로 엽니다:
+해결: export된 Unity library를 먼저 빌드합니다. export된 Android project를 Android Studio로 엽니다:
 
 ```text
 examples/expo-host/unity-export/android
@@ -36,7 +36,7 @@ unityLibrary > Tasks > build > assembleRelease
 pnpm --filter expo-host run prepare-unity:android
 ```
 
-## Android Launcher Icon이 2개 보임
+## Android 런처 아이콘이 2개 보임
 
 해결: Unity patch를 실행한 뒤 Unity AAR을 다시 빌드합니다. patch는 Unity export 이후, `unityLibrary-release.aar` 빌드 전에 실행해야 합니다:
 
@@ -44,21 +44,21 @@ pnpm --filter expo-host run prepare-unity:android
 pnpm --filter expo-host run patch-unity
 ```
 
-## iOS Missing UnityFramework.framework
+## iOS UnityFramework.framework를 찾을 수 없음
 
-prepare script error:
+prepare script 오류:
 
 ```text
 Missing UnityFramework.framework
 ```
 
-해결: exported `UnityFramework` Xcode scheme을 Release for iphoneos로 빌드한 뒤 실행합니다:
+해결: export된 `UnityFramework` Xcode scheme을 Release for iphoneos로 빌드한 뒤 실행합니다:
 
 ```bash
 pnpm --filter expo-host run prepare-unity:ios
 ```
 
-## Expo Plugin Cannot Find Build Output
+## Expo 플러그인이 빌드 결과를 찾을 수 없음
 
 Error:
 
@@ -78,7 +78,7 @@ root check command는 이를 자동으로 실행합니다:
 pnpm run check
 ```
 
-## Generated Artifacts Should Not Be Committed
+## 생성된 산출물은 커밋하지 않음
 
 ignore 대상 경로:
 

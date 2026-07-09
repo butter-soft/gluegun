@@ -10,7 +10,7 @@ Android는 `examples/unity-sender`와 `examples/expo-host`로 검증되었습니
 
 Android integration이 켜져 있으면 Gluegun config plugin이 `android.minSdkVersion`을 최소 26으로 올립니다.
 
-## Unity Export
+## Unity 내보내기
 
 Unity Editor에서 Android project를 다음 경로로 export합니다:
 
@@ -29,19 +29,19 @@ examples/expo-host/unity-export/android/
   gradle.properties
 ```
 
-## Unity Export Patch
+## Unity 내보내기 패치
 
-repository root에서 실행합니다:
+저장소 root에서 실행합니다:
 
 ```bash
 pnpm --filter expo-host run patch-unity
 ```
 
-patch는 app launcher 동작을 제거하고 exported Unity library를 embedding에 맞게 조정합니다.
+patch는 app launcher 동작을 제거하고 export된 Unity library를 embedding에 맞게 조정합니다.
 
-## Unity AAR Build
+## Unity AAR 빌드
 
-권장 방식: exported Android project를 Android Studio로 엽니다:
+권장 방식: export된 Android project를 Android Studio로 엽니다:
 
 ```text
 examples/expo-host/unity-export/android
@@ -53,7 +53,7 @@ examples/expo-host/unity-export/android
 unityLibrary > Tasks > build > assembleRelease
 ```
 
-예상 output:
+예상 출력:
 
 ```text
 examples/expo-host/unity-export/android/unityLibrary/build/outputs/aar/unityLibrary-release.aar
@@ -63,7 +63,7 @@ examples/expo-host/unity-export/android/unityLibrary/build/outputs/aar/unityLibr
 
 ## Unity AAR 준비
 
-repository root에서 실행합니다:
+저장소 root에서 실행합니다:
 
 ```bash
 pnpm --filter expo-host run prepare-unity:android
@@ -98,7 +98,7 @@ unity.pong: hello from expo-host
 
 Expo host overlay에 표시됩니다.
 
-## Artifact 정책
+## 산출물 정책
 
 commit하지 않습니다:
 

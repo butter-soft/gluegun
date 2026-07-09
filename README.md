@@ -9,7 +9,7 @@ Gluegun is split into two deliverables:
 
 Unity build outputs are owned by the host app. Gluegun does not publish or commit generated Unity exports, AARs, `UnityFramework.framework`, or Unity `Data` output.
 
-## Consumer Quick Start
+## Expo App Quick Start
 
 Install the Expo package in an Expo app:
 
@@ -50,7 +50,7 @@ pnpm exec gluegun prepare-unity:android
 pnpm exec gluegun prepare-unity:ios
 ```
 
-See [Consumer App Flow](docs/en/consumer.md) for the full Android and iOS order.
+See [Expo App Integration](docs/en/consumer.md) for the full Android and iOS order.
 
 ## Repository Layout
 
@@ -64,7 +64,6 @@ examples/
   expo-host/     # Expo sample host app
 
 docs/            # English and Korean documentation
-meta/            # Planning and extraction notes
 ```
 
 ## Docs
@@ -77,7 +76,7 @@ English:
 - [Android](docs/en/android.md)
 - [iOS](docs/en/ios.md)
 - [Message Contract](docs/en/message-contract.md)
-- [Consumer App Flow](docs/en/consumer.md)
+- [Expo App Integration](docs/en/consumer.md)
 - [Publishing](docs/en/publishing.md)
 - [Troubleshooting](docs/en/troubleshooting.md)
 
@@ -115,7 +114,7 @@ Open `examples/unity-sender` with Unity `6000.5.0f1`.
 The sample imports the local Unity package from this repository:
 
 ```json
-"dev.buttersoft.gluegun": "file:../../packages/unity"
+"dev.buttersoft.gluegun": "file:../../../packages/unity"
 ```
 
 Play the sample scene and confirm the Unity Console logs:

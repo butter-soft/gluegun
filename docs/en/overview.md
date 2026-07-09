@@ -21,7 +21,6 @@ examples/
   expo-host/     # Expo sample host app
 
 docs/
-meta/
 ```
 
 ## Verified Platforms

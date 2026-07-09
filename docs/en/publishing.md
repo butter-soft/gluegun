@@ -34,9 +34,9 @@ examples/expo-host/android/
 examples/expo-host/ios/
 ```
 
-## Consumer Contract
+## App Integration Contract
 
-Consumers run Unity helper commands from their Expo app root:
+Expo apps run Unity helper commands from the app root:
 
 ```bash
 pnpm exec gluegun patch-unity

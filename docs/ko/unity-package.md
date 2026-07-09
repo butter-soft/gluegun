@@ -1,12 +1,12 @@
-# Unity Package
+# Unity 패키지
 
-Unity package 위치:
+Unity 패키지 위치:
 
 ```text
 packages/unity
 ```
 
-Package identity:
+패키지 ID:
 
 ```text
 dev.buttersoft.gluegun
@@ -18,7 +18,7 @@ Runtime namespace:
 Buttersoft.Gluegun
 ```
 
-## Unity Project에 설치
+## Unity 프로젝트에 설치
 
 로컬 개발에서는 Unity Package Manager에서 disk package로 추가합니다:
 
@@ -31,7 +31,7 @@ sample Unity project는 다음 dependency를 사용합니다:
 ```json
 {
   "dependencies": {
-    "dev.buttersoft.gluegun": "file:../../packages/unity"
+    "dev.buttersoft.gluegun": "file:../../../packages/unity"
   }
 }
 ```
@@ -63,9 +63,9 @@ packages/unity/Plugins/iOS/NativeCallProxy.h
 packages/unity/Plugins/iOS/NativeCallProxy.mm
 ```
 
-Unity `.meta` 파일은 package 안정성을 위해 commit합니다.
+Unity `.meta` 파일은 패키지 안정성을 위해 commit합니다.
 
-## Sample
+## 샘플
 
 `examples/unity-sender`는 package를 import하고 `GluegunSmokeTest`를 실행합니다.
 

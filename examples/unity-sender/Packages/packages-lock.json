@@ -191,7 +191,7 @@
       "url": "https://packages.unity.com"
     },
     "dev.buttersoft.gluegun": {
-      "version": "file:/Users/hachi/Works/gluegun/packages/unity",
+      "version": "file:../../../packages/unity",
       "depth": 0,
       "source": "local",
       "dependencies": {}

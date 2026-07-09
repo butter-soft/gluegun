@@ -4,10 +4,10 @@ Gluegun은 Expo 앱에서 Unity as a Library를 사용하기 위한 브리지입
 
 산출물은 두 개입니다:
 
-- Unity package: `dev.buttersoft.gluegun`
-- Expo package: `@bvtter/gluegun`
+- Unity 패키지: `dev.buttersoft.gluegun`
+- Expo 패키지: `@bvtter/gluegun`
 
-Unity package는 Unity에서 native host로 메시지를 보내는 C# API를 제공합니다. Expo package는 Unity를 native view로 호스팅하고 Unity와 JavaScript 사이의 메시지를 전달합니다.
+Unity 패키지는 Unity에서 native host로 메시지를 보내는 C# API를 제공합니다. Expo 패키지는 Unity를 native view로 호스팅하고 Unity와 JavaScript 사이의 메시지를 전달합니다.
 
 ## 저장소 구조
 
@@ -21,7 +21,6 @@ examples/
   expo-host/     # Expo sample host app
 
 docs/
-meta/
 ```
 
 ## 검증된 플랫폼

@@ -2,7 +2,7 @@
 
 Gluegun은 string transport를 사용하지만, public data contract는 Gluegun Message Envelope v1이라는 JSON object입니다.
 
-## Wire Format
+## Wire format
 
 Unity와 Expo 사이의 모든 메시지는 UTF-8 JSON object를 native bridge string parameter로 직렬화해서 보냅니다.
 
@@ -33,7 +33,7 @@ export type GluegunMessage<TPayload = Record<string, unknown>> = {
 
 Wire field name은 camelCase이며 TypeScript와 C# 사이에서 안정적으로 유지해야 합니다.
 
-## C# Mapping
+## C# 매핑
 
 C# model은 같은 wire field에 1대1로 매핑됩니다:
 
@@ -53,7 +53,7 @@ public sealed class GluegunMessage<TPayload>
 
 Gluegun core는 특정 Unity JSON package에 의존하지 않습니다. Unity project는 이미 사용하는 JSON library에 맞는 serializer 구현체를 제공할 수 있습니다.
 
-## Expo To Unity
+## Expo에서 Unity로
 
 Expo는 직렬화된 JSON envelope를 `sendUnityMessage`로 보냅니다:
 
@@ -75,7 +75,7 @@ await sendUnityMessage({
 
 Unity는 `GluegunMessageReceiver.ReceiveMessage(string)`에서 string을 받고 `GluegunMessage<TPayload>`로 역직렬화합니다.
 
-## Unity To Expo
+## Unity에서 Expo로
 
 Unity도 같은 envelope shape을 직렬화해서 native bridge로 보냅니다:
 
@@ -101,7 +101,7 @@ const subscription = addUnityMessageListener((event) => {
 });
 ```
 
-## Native Bridge
+## Native bridge
 
 Android native bridge:
 

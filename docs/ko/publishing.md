@@ -1,10 +1,10 @@
-# Publishing
+# 배포
 
-source와 package build output만 publish합니다. generated Unity export 또는 앱 소유 Unity build artifact는 publish하지 않습니다.
+소스와 패키지 빌드 결과만 배포합니다. 생성된 Unity export 또는 앱 소유 Unity 빌드 산출물은 배포하지 않습니다.
 
-## Preflight
+## 사전 확인
 
-repository root에서 실행합니다:
+저장소 root에서 실행합니다:
 
 ```bash
 pnpm install --frozen-lockfile
@@ -12,7 +12,7 @@ pnpm run check
 pnpm --filter @bvtter/gluegun pack --dry-run
 ```
 
-dry run에 포함되어야 합니다:
+dry run 결과에 포함되어야 합니다:
 
 ```text
 build/plugin/*.js
@@ -23,7 +23,7 @@ ios/UnityFrameworkWrapper/Sources
 src
 ```
 
-dry run에 포함되면 안 됩니다:
+dry run 결과에 포함되면 안 됩니다:
 
 ```text
 unity-export/
@@ -34,9 +34,9 @@ examples/expo-host/android/
 examples/expo-host/ios/
 ```
 
-## Consumer Contract
+## 앱 통합 계약
 
-consumer는 Expo app root에서 Unity helper command를 실행합니다:
+Expo 앱에서는 앱 루트에서 Unity helper command를 실행합니다:
 
 ```bash
 pnpm exec gluegun patch-unity
@@ -44,4 +44,4 @@ pnpm exec gluegun prepare-unity:android
 pnpm exec gluegun prepare-unity:ios
 ```
 
-Unity runtime output은 Unity Technologies license terms의 적용을 받으며, `@bvtter/gluegun`이 배포하지 않습니다.
+Unity runtime output은 Unity Technologies 라이선스 조건의 적용을 받으며, `@bvtter/gluegun`이 배포하지 않습니다.

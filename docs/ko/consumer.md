@@ -1,8 +1,8 @@
 # Expo 앱 통합
 
-Unity build output은 앱이 소유한 경로에 둡니다. `node_modules/@bvtter/gluegun` 안으로 복사하면 안 됩니다.
+Unity 빌드 결과물은 앱이 소유한 경로에 둡니다. `node_modules/@bvtter/gluegun` 안으로 복사하면 안 됩니다.
 
-helper script 기본 경로:
+helper script의 기본 경로:
 
 ```text
 unity-export/android
@@ -11,7 +11,7 @@ unity-build/android
 unity-build/ios
 ```
 
-## App Config
+## 앱 설정
 
 ```json
 {
@@ -44,7 +44,7 @@ Android는 Gradle build 시점에 Unity AAR을 해석합니다. 따라서 AAR은
 Unity Android export
 → patch Unity export
 → build unityLibrary-release.aar
-→ prepare Unity build outputs into ./unity-build/android
+→ Unity 빌드 결과물을 ./unity-build/android로 준비
 → expo prebuild/run
 ```
 
@@ -64,12 +64,12 @@ pnpm exec gluegun prepare-unity:android --export unity-export/android --output u
 
 ## iOS
 
-iOS는 CocoaPods install 시점에 `UnityFramework.framework`와 `Data`를 해석합니다. Expo prebuild가 CocoaPods를 실행하므로, 이 build output들은 Expo prebuild 전에 존재해야 합니다.
+iOS는 CocoaPods install 시점에 `UnityFramework.framework`와 `Data`를 해석합니다. Expo prebuild가 CocoaPods를 실행하므로, 이 빌드 결과물들은 Expo prebuild 전에 존재해야 합니다.
 
 ```text
 Unity iOS export
 → build UnityFramework
-→ prepare Unity build outputs into ./unity-build/ios
+→ Unity 빌드 결과물을 ./unity-build/ios로 준비
 → expo prebuild/run
 ```
 

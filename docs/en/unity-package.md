@@ -31,7 +31,7 @@ The sample Unity project uses:
 ```json
 {
   "dependencies": {
-    "dev.buttersoft.gluegun": "file:../../packages/unity"
+    "dev.buttersoft.gluegun": "file:../../../packages/unity"
   }
 }
 ```
