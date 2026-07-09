@@ -1,0 +1,2 @@
+# Package contents are controlled by package.json "files".
+# Keep this file so npm does not fall back to the repository .gitignore.

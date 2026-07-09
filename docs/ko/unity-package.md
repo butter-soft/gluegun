@@ -36,7 +36,17 @@ sample Unity project는 다음 dependency를 사용합니다:
 }
 ```
 
-태그 배포 후에는 `path=/packages/unity`를 포함한 Git URL로 설치할 수 있습니다.
+태그 배포 후에는 `path=/packages/unity`와 release tag를 포함한 Git URL로 설치할 수 있습니다:
+
+```json
+{
+  "dependencies": {
+    "dev.buttersoft.gluegun": "https://github.com/butter-soft/gluegun.git?path=/packages/unity#v0.1.0"
+  }
+}
+```
+
+가능하면 Unity 패키지 tag와 Expo 패키지에 같은 Gluegun 버전을 사용합니다.
 
 ## Public API
 

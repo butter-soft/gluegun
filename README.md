@@ -11,11 +11,23 @@ Unity build outputs are owned by the host app. Gluegun does not publish or commi
 
 ## Expo App Quick Start
 
+Install the Unity package in your Unity project through Unity Package Manager:
+
+```json
+{
+  "dependencies": {
+    "dev.buttersoft.gluegun": "https://github.com/butter-soft/gluegun.git?path=/packages/unity#v0.1.0"
+  }
+}
+```
+
 Install the Expo package in an Expo app:
 
 ```bash
 pnpm add @bvtter/gluegun
 ```
+
+Use the same Gluegun version for the Unity package tag and the Expo package whenever possible.
 
 Add the config plugin with app-owned Unity build output paths:
 

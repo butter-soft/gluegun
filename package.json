@@ -6,7 +6,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/butter-soft/gluegun.git"
+    "url": "git+https://github.com/butter-soft/gluegun.git"
   },
   "scripts": {
     "build:expo-plugin": "pnpm --filter @bvtter/gluegun run build:plugin",

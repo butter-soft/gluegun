@@ -36,7 +36,17 @@ The sample Unity project uses:
 }
 ```
 
-For Git-based install after publishing tags, use a URL with `path=/packages/unity`.
+For Git-based install after publishing tags, use a URL with `path=/packages/unity` and the release tag:
+
+```json
+{
+  "dependencies": {
+    "dev.buttersoft.gluegun": "https://github.com/butter-soft/gluegun.git?path=/packages/unity#v0.1.0"
+  }
+}
+```
+
+Use the same Gluegun version for the Unity package tag and the Expo package whenever possible.
 
 ## Public API
 
