@@ -84,14 +84,14 @@ English:
 Korean:
 
 - [개요](docs/ko/overview.md)
-- [Unity Package](docs/ko/unity-package.md)
-- [Expo Module](docs/ko/expo-module.md)
+- [Unity 패키지](docs/ko/unity-package.md)
+- [Expo 모듈](docs/ko/expo-module.md)
 - [Android](docs/ko/android.md)
 - [iOS](docs/ko/ios.md)
 - [메시지 계약](docs/ko/message-contract.md)
-- [Consumer App Flow](docs/ko/consumer.md)
-- [Publishing](docs/ko/publishing.md)
-- [Troubleshooting](docs/ko/troubleshooting.md)
+- [Expo 앱 통합](docs/ko/consumer.md)
+- [배포](docs/ko/publishing.md)
+- [문제 해결](docs/ko/troubleshooting.md)
 
 ## Development
 
@@ -112,10 +112,10 @@ pnpm run check
 
 Open `examples/unity-sender` with Unity `6000.5.0f1`.
 
-The sample imports the local Unity package:
+The sample imports the local Unity package from this repository:
 
 ```json
-"dev.buttersoft.gluegun": "file:/Users/hachi/Works/gluegun/packages/unity"
+"dev.buttersoft.gluegun": "file:../../packages/unity"
 ```
 
 Play the sample scene and confirm the Unity Console logs:
@@ -161,13 +161,3 @@ Important order difference:
 
 - Unity to Expo: `unity.ready: hello from unity-sender`
 - Expo to Unity to Expo: `unity.pong: hello from expo-host`
-
-## Current Status
-
-- Unity package skeleton compiles in the Unity sample project.
-- Unity sample sends Gluegun Message Envelope v1 successfully.
-- Expo native module source has been extracted from the prototype and renamed to Gluegun.
-- Expo package and Expo host TypeScript checks pass.
-- Android native runtime integration has been verified with bidirectional JSON envelope sample messages.
-- iOS native runtime integration has been verified with bidirectional JSON envelope sample messages.
-- App-owned Unity export/build output paths have been verified for both Android and iOS.

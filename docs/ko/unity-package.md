@@ -23,7 +23,7 @@ Buttersoft.Gluegun
 로컬 개발에서는 Unity Package Manager에서 disk package로 추가합니다:
 
 ```text
-/Users/hachi/Works/gluegun/packages/unity/package.json
+packages/unity/package.json
 ```
 
 sample Unity project는 다음 dependency를 사용합니다:
@@ -31,7 +31,7 @@ sample Unity project는 다음 dependency를 사용합니다:
 ```json
 {
   "dependencies": {
-    "dev.buttersoft.gluegun": "file:/Users/hachi/Works/gluegun/packages/unity"
+    "dev.buttersoft.gluegun": "file:../../packages/unity"
   }
 }
 ```

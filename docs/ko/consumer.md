@@ -1,4 +1,4 @@
-# Consumer App Flow
+# Expo 앱 통합
 
 Unity build output은 앱이 소유한 경로에 둡니다. `node_modules/@bvtter/gluegun` 안으로 복사하면 안 됩니다.
 

@@ -23,7 +23,7 @@ Buttersoft.Gluegun
 For local development, add the package through Unity Package Manager from disk:
 
 ```text
-/Users/hachi/Works/gluegun/packages/unity/package.json
+packages/unity/package.json
 ```
 
 The sample Unity project uses:
@@ -31,7 +31,7 @@ The sample Unity project uses:
 ```json
 {
   "dependencies": {
-    "dev.buttersoft.gluegun": "file:/Users/hachi/Works/gluegun/packages/unity"
+    "dev.buttersoft.gluegun": "file:../../packages/unity"
   }
 }
 ```
