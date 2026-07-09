@@ -7,6 +7,51 @@ Gluegun is split into two deliverables:
 - `packages/unity`: Unity Package Manager package, `dev.buttersoft.gluegun`
 - `packages/expo`: Expo native module package, `@bvtter/gluegun`
 
+Unity build outputs are owned by the host app. Gluegun does not publish or commit generated Unity exports, AARs, `UnityFramework.framework`, or Unity `Data` output.
+
+## Consumer Quick Start
+
+Install the Expo package in an Expo app:
+
+```bash
+pnpm add @bvtter/gluegun
+```
+
+Add the config plugin with app-owned Unity build output paths:
+
+```json
+{
+  "expo": {
+    "plugins": [
+      [
+        "@bvtter/gluegun",
+        {
+          "android": {
+            "enabled": true,
+            "aarPath": "./unity-build/android/unityLibrary-release.aar"
+          },
+          "ios": {
+            "enabled": true,
+            "frameworkPath": "./unity-build/ios/UnityFramework.framework",
+            "dataPath": "./unity-build/ios/Data"
+          }
+        }
+      ]
+    ]
+  }
+}
+```
+
+Prepare Unity outputs from the Expo app root:
+
+```bash
+pnpm exec gluegun patch-unity
+pnpm exec gluegun prepare-unity:android
+pnpm exec gluegun prepare-unity:ios
+```
+
+See [Consumer App Flow](docs/en/consumer.md) for the full Android and iOS order.
+
 ## Repository Layout
 
 ```text
@@ -33,6 +78,7 @@ English:
 - [iOS](docs/en/ios.md)
 - [Message Contract](docs/en/message-contract.md)
 - [Consumer App Flow](docs/en/consumer.md)
+- [Publishing](docs/en/publishing.md)
 - [Troubleshooting](docs/en/troubleshooting.md)
 
 Korean:
@@ -44,6 +90,7 @@ Korean:
 - [iOS](docs/ko/ios.md)
 - [메시지 계약](docs/ko/message-contract.md)
 - [Consumer App Flow](docs/ko/consumer.md)
+- [Publishing](docs/ko/publishing.md)
 - [Troubleshooting](docs/ko/troubleshooting.md)
 
 ## Development

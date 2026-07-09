@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "description": "Unity as a Library bridge for Expo apps.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/butter-soft/gluegun.git"
+  },
   "scripts": {
     "build:expo-plugin": "pnpm --filter @bvtter/gluegun run build:plugin",
     "check:expo": "pnpm --filter @bvtter/gluegun exec tsc --noEmit",
