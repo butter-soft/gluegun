@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["GluegunModule"]
+  },
+  "android": {
+    "modules": ["dev.buttersoft.gluegun.GluegunModule"]
+  }
+}

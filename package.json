@@ -1,0 +1,12 @@
+{
+  "name": "gluegun",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Unity as a Library bridge for Expo apps.",
+  "scripts": {
+    "build:expo-plugin": "pnpm --filter @bvtter/gluegun run build:plugin",
+    "check:expo": "pnpm --filter @bvtter/gluegun exec tsc --noEmit",
+    "check:expo-host": "pnpm --filter expo-host exec tsc --noEmit",
+    "check": "pnpm run build:expo-plugin && pnpm run check:expo && pnpm run check:expo-host"
+  }
+}

@@ -1,0 +1,65 @@
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# Node
+node_modules/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Expo / React Native
+.expo/
+.expo-shared/
+web-build/
+dist/
+build/
+packages/expo/build/
+
+# Native build outputs
+android/.gradle/
+android/build/
+ios/Pods/
+ios/build/
+
+# Unity generated folders
+examples/**/Library/
+examples/**/Temp/
+examples/**/Obj/
+examples/**/Logs/
+examples/**/UserSettings/
+examples/**/Build/
+examples/**/Builds/
+examples/**/MemoryCaptures/
+examples/**/Recordings/
+
+# Unity local files
+*.csproj
+*.sln
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Gluegun Unity export artifacts
+packages/expo/android/unity/
+packages/expo/android/unity-export/
+packages/expo/ios/UnityFrameworkWrapper/Export/
+packages/expo/ios/UnityFrameworkWrapper/Unity/
+
+# Planning notes
+meta/
+
+# Env
+.env
+.env.*
+!.env.example

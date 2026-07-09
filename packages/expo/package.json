@@ -1,0 +1,63 @@
+{
+  "name": "@bvtter/gluegun",
+  "version": "0.1.0",
+  "description": "Unity as a Library bridge for Expo apps.",
+  "keywords": [
+    "android",
+    "bridge",
+    "expo",
+    "gluegun",
+    "ios",
+    "mobile",
+    "react-native",
+    "unity",
+    "unity-as-a-library"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bvtter/gluegun.git",
+    "directory": "packages/expo"
+  },
+  "files": [
+    "android/build.gradle",
+    "android/src",
+    "app.plugin.js",
+    "build",
+    "expo-module.config.json",
+    "ios/Gluegun.podspec",
+    "ios/GluegunModule.swift",
+    "ios/GluegunUnityView.swift",
+    "ios/UnityFrameworkWrapper/Sources",
+    "ios/UnityFrameworkWrapper/UnityFrameworkWrapper.podspec",
+    "plugin",
+    "scripts",
+    "src"
+  ],
+  "sideEffects": false,
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build:plugin": "tsc -p tsconfig.plugin.json",
+    "patch-unity": "tsx scripts/patch-unity-library.ts",
+    "prepack": "pnpm run build:plugin",
+    "prepare-unity:android": "tsx scripts/prepare-unity-android.ts",
+    "prepare-unity:ios": "tsx scripts/prepare-unity-ios.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "19.2.3",
+    "expo": "~56.0.12",
+    "react": "19.2.3",
+    "react-native": "0.85.3",
+    "tsx": "^4.22.4",
+    "typescript": "~6.0.3"
+  },
+  "peerDependencies": {
+    "expo": "^56.0.0 || ^57.0.0",
+    "react": ">=19.2.0",
+    "react-native": ">=0.85.0 <0.87.0"
+  }
+}

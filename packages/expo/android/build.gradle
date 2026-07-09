@@ -1,0 +1,37 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'dev.buttersoft.gluegun'
+version = '0.1.0'
+
+dependencies {
+  def unityDir = file("${projectDir}/unity")
+  def unityLibraryAar = file("${unityDir}/unityLibrary-release.aar")
+
+  if (!unityLibraryAar.exists()) {
+    throw new GradleException("Missing Unity AAR at ${unityLibraryAar}. Build or copy Unity AAR artifacts before building Gluegun.")
+  }
+
+  unityDir.listFiles({ file -> file.name.endsWith('.aar') } as FileFilter).sort().each { aarFile ->
+    api(name: aarFile.name.replaceFirst(/\.aar$/, ''), ext: 'aar')
+  }
+}
+
+android {
+  namespace "dev.buttersoft.gluegun"
+  defaultConfig {
+    versionCode 1
+    versionName "0.1.0"
+  }
+  lintOptions {
+    abortOnError false
+  }
+}
+
+repositories {
+  flatDir {
+    dirs "${projectDir}/unity"
+  }
+}
