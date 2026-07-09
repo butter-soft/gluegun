@@ -1,6 +1,6 @@
 # iOS
 
-iOS는 `examples/unity-sender`와 `examples/expo-host`로 검증되었습니다.
+iOS는 `examples/unity-sender`와 `examples/expo-host`로 검증되었습니다. 앱 소유 `unity-export/ios`와 `unity-build/ios` 경로도 검증되었습니다.
 
 ## 요구사항
 
@@ -14,7 +14,7 @@ iOS는 `examples/unity-sender`와 `examples/expo-host`로 검증되었습니다.
 Unity Editor에서 iOS project를 다음 경로로 export합니다:
 
 ```text
-packages/expo/ios/UnityFrameworkWrapper/Export
+examples/expo-host/unity-export/ios
 ```
 
 ## UnityFramework Build
@@ -22,7 +22,7 @@ packages/expo/ios/UnityFrameworkWrapper/Export
 exported Xcode project를 엽니다:
 
 ```text
-packages/expo/ios/UnityFrameworkWrapper/Export/Unity-iPhone.xcodeproj
+examples/expo-host/unity-export/ios/Unity-iPhone.xcodeproj
 ```
 
 빌드 전에 prepare script가 framework를 찾을 수 있도록 Xcode build location을 설정합니다:
@@ -36,27 +36,27 @@ packages/expo/ios/UnityFrameworkWrapper/Export/Unity-iPhone.xcodeproj
 prepare script가 기대하는 경로:
 
 ```text
-packages/expo/ios/UnityFrameworkWrapper/Export/DerivedData/Unity-iPhone/Build/Products/Release-iphoneos/UnityFramework.framework
-packages/expo/ios/UnityFrameworkWrapper/Export/Data
+examples/expo-host/unity-export/ios/DerivedData/Unity-iPhone/Build/Products/Release-iphoneos/UnityFramework.framework
+examples/expo-host/unity-export/ios/Data
 ```
 
-이 설정은 필수입니다. `prepare-unity:ios`는 `Export/DerivedData` 아래에서 `UnityFramework.framework`를 찾습니다. Xcode가 기본 전역 DerivedData 위치를 사용하면 prepare script가 framework를 찾지 못합니다.
+이 설정은 필수입니다. `prepare-unity:ios`는 `unity-export/ios/DerivedData` 아래에서 `UnityFramework.framework`를 찾습니다. Xcode가 기본 전역 DerivedData 위치를 사용하면 prepare script가 framework를 찾지 못합니다.
 
 ## UnityFramework 준비
 
-iOS는 Expo prebuild 전에 Unity artifact를 준비해야 합니다. Expo prebuild가 CocoaPods install을 실행하고, CocoaPods가 그 시점에 존재하는 `UnityFrameworkWrapper/Unity` 파일을 기준으로 copy phase를 생성하기 때문입니다.
+iOS는 Expo prebuild 전에 Unity build output을 준비해야 합니다. Expo prebuild가 CocoaPods install을 실행하고, CocoaPods가 그 시점에 존재하는 `unity-build/ios` 파일을 기준으로 copy phase를 생성하기 때문입니다.
 
 repository root에서 실행합니다:
 
 ```bash
-pnpm --filter @bvtter/gluegun run prepare-unity:ios
+pnpm --filter expo-host run prepare-unity:ios
 ```
 
 출력 위치:
 
 ```text
-packages/expo/ios/UnityFrameworkWrapper/Unity/UnityFramework.framework
-packages/expo/ios/UnityFrameworkWrapper/Unity/Data
+examples/expo-host/unity-build/ios/UnityFramework.framework
+examples/expo-host/unity-build/ios/Data
 ```
 
 ## Expo Host 실행
@@ -70,6 +70,7 @@ pnpm --filter expo-host exec expo run:ios -d
 
 ```text
 unity.ready: hello from unity-sender
+unity.pong: hello from expo-host
 ```
 
 Expo host overlay에 표시됩니다.
@@ -79,8 +80,8 @@ Expo host overlay에 표시됩니다.
 commit하지 않습니다:
 
 ```text
-packages/expo/ios/UnityFrameworkWrapper/Export/
-packages/expo/ios/UnityFrameworkWrapper/Unity/
+examples/expo-host/unity-export/
+examples/expo-host/unity-build/
 ```
 
 wrapper pod source는 commit합니다:

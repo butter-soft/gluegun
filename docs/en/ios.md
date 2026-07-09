@@ -1,6 +1,6 @@
 # iOS
 
-iOS has been verified with `examples/unity-sender` and `examples/expo-host`.
+iOS has been verified with `examples/unity-sender` and `examples/expo-host`, including app-owned `unity-export/ios` and `unity-build/ios` paths.
 
 ## Requirements
 
@@ -14,7 +14,7 @@ iOS has been verified with `examples/unity-sender` and `examples/expo-host`.
 In Unity Editor, export the iOS project to:
 
 ```text
-packages/expo/ios/UnityFrameworkWrapper/Export
+examples/expo-host/unity-export/ios
 ```
 
 ## Build UnityFramework
@@ -22,7 +22,7 @@ packages/expo/ios/UnityFrameworkWrapper/Export
 Open the exported Xcode project:
 
 ```text
-packages/expo/ios/UnityFrameworkWrapper/Export/Unity-iPhone.xcodeproj
+examples/expo-host/unity-export/ios/Unity-iPhone.xcodeproj
 ```
 
 Before building, set the Xcode build location so the prepare script can find the framework:
@@ -36,27 +36,27 @@ Then build the `UnityFramework` scheme for a physical iOS device or generic iOS 
 The prepare script expects:
 
 ```text
-packages/expo/ios/UnityFrameworkWrapper/Export/DerivedData/Unity-iPhone/Build/Products/Release-iphoneos/UnityFramework.framework
-packages/expo/ios/UnityFrameworkWrapper/Export/Data
+examples/expo-host/unity-export/ios/DerivedData/Unity-iPhone/Build/Products/Release-iphoneos/UnityFramework.framework
+examples/expo-host/unity-export/ios/Data
 ```
 
-This setting is required because `prepare-unity:ios` looks for `UnityFramework.framework` under `Export/DerivedData`. If Xcode uses its default global DerivedData location, the prepare script will not find the framework.
+This setting is required because `prepare-unity:ios` looks for `UnityFramework.framework` under `unity-export/ios/DerivedData`. If Xcode uses its default global DerivedData location, the prepare script will not find the framework.
 
 ## Prepare UnityFramework
 
-iOS must prepare Unity artifacts before Expo prebuild. Expo prebuild runs CocoaPods, and CocoaPods generates copy phases from files present in `UnityFrameworkWrapper/Unity` at install time.
+iOS must prepare Unity build outputs before Expo prebuild. Expo prebuild runs CocoaPods, and CocoaPods generates copy phases from files present in `unity-build/ios` at install time.
 
 Run from the repository root:
 
 ```bash
-pnpm --filter @bvtter/gluegun run prepare-unity:ios
+pnpm --filter expo-host run prepare-unity:ios
 ```
 
 Output:
 
 ```text
-packages/expo/ios/UnityFrameworkWrapper/Unity/UnityFramework.framework
-packages/expo/ios/UnityFrameworkWrapper/Unity/Data
+examples/expo-host/unity-build/ios/UnityFramework.framework
+examples/expo-host/unity-build/ios/Data
 ```
 
 ## Run Expo Host
@@ -70,6 +70,7 @@ Expected result:
 
 ```text
 unity.ready: hello from unity-sender
+unity.pong: hello from expo-host
 ```
 
 shown in the Expo host overlay.
@@ -79,8 +80,8 @@ shown in the Expo host overlay.
 Do not commit:
 
 ```text
-packages/expo/ios/UnityFrameworkWrapper/Export/
-packages/expo/ios/UnityFrameworkWrapper/Unity/
+examples/expo-host/unity-export/
+examples/expo-host/unity-build/
 ```
 
 Commit the wrapper pod source:

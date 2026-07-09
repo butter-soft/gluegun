@@ -50,7 +50,11 @@ examples/**/Recordings/
 *.opendb
 *.VC.db
 
-# Gluegun Unity export artifacts
+# Gluegun Unity build outputs
+unity-export/
+unity-build/
+examples/expo-host/unity-export/
+examples/expo-host/unity-build/
 packages/expo/android/unity/
 packages/expo/android/unity-export/
 packages/expo/ios/UnityFrameworkWrapper/Export/

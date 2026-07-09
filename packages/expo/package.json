@@ -36,15 +36,19 @@
   "sideEffects": false,
   "main": "src/index.ts",
   "types": "src/index.ts",
+  "bin": {
+    "gluegun": "build/scripts/cli.js"
+  },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
     "build:plugin": "tsc -p tsconfig.plugin.json",
-    "patch-unity": "tsx scripts/patch-unity-library.ts",
-    "prepack": "pnpm run build:plugin",
-    "prepare-unity:android": "tsx scripts/prepare-unity-android.ts",
-    "prepare-unity:ios": "tsx scripts/prepare-unity-ios.ts"
+    "build:scripts": "tsc -p tsconfig.scripts.json",
+    "patch-unity": "tsx scripts/cli.ts patch-unity",
+    "prepack": "pnpm run build:plugin && pnpm run build:scripts",
+    "prepare-unity:android": "tsx scripts/cli.ts prepare-unity:android",
+    "prepare-unity:ios": "tsx scripts/cli.ts prepare-unity:ios"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
@@ -59,5 +63,9 @@
     "expo": "^56.0.0 || ^57.0.0",
     "react": ">=19.2.0",
     "react-native": ">=0.85.0 <0.87.0"
+  },
+  "dependencies": {
+    "@optique/core": "^1.1.1",
+    "@optique/run": "^1.1.1"
   }
 }

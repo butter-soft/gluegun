@@ -23,6 +23,21 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "plugins": [["@bvtter/gluegun", { "enableAndroid": true, "enableIos": true }]]
+    "plugins": [
+      [
+        "@bvtter/gluegun",
+        {
+          "android": {
+            "enabled": true,
+            "aarPath": "./unity-build/android/unityLibrary-release.aar"
+          },
+          "ios": {
+            "enabled": true,
+            "frameworkPath": "./unity-build/ios/UnityFramework.framework",
+            "dataPath": "./unity-build/ios/Data"
+          }
+        }
+      ]
+    ]
   }
 }

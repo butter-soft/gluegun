@@ -45,8 +45,15 @@ Add the config plugin:
       [
         "@bvtter/gluegun",
         {
-          "enableAndroid": true,
-          "enableIos": true
+          "android": {
+            "enabled": true,
+            "aarPath": "./unity-build/android/unityLibrary-release.aar"
+          },
+          "ios": {
+            "enabled": true,
+            "frameworkPath": "./unity-build/ios/UnityFramework.framework",
+            "dataPath": "./unity-build/ios/Data"
+          }
         }
       ]
     ]

@@ -7,11 +7,11 @@ import { type GluegunPluginOptions, normalizeOptions } from "./options";
 const withGluegun: ConfigPlugin<GluegunPluginOptions> = (config, options = {}) => {
   const normalizedOptions = normalizeOptions(options);
 
-  if (normalizedOptions.enableAndroid) {
+  if (normalizedOptions.android.enabled) {
     config = withGluegunAndroid(config, normalizedOptions);
   }
 
-  if (normalizedOptions.enableIos) {
+  if (normalizedOptions.ios.enabled) {
     config = withGluegunIos(config, normalizedOptions);
   }
 

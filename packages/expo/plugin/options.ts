@@ -1,20 +1,42 @@
 export type GluegunPluginOptions = {
-  enableAndroid?: boolean;
-  enableIos?: boolean;
-  androidUnityLibraryPath?: string;
-  androidUnityProjectName?: string;
+  android?: {
+    enabled?: boolean;
+    aarPath?: string;
+    libsPath?: string;
+  };
+  ios?: {
+    enabled?: boolean;
+    frameworkPath?: string;
+    dataPath?: string;
+  };
 };
 
-export type NormalizedGluegunPluginOptions = Required<GluegunPluginOptions>;
+export type NormalizedGluegunPluginOptions = {
+  android: {
+    enabled: boolean;
+    aarPath: string;
+    libsPath?: string;
+  };
+  ios: {
+    enabled: boolean;
+    frameworkPath: string;
+    dataPath: string;
+  };
+};
 
 export function normalizeOptions(
   options: GluegunPluginOptions = {},
 ): NormalizedGluegunPluginOptions {
   return {
-    enableAndroid: options.enableAndroid ?? true,
-    enableIos: options.enableIos ?? false,
-    androidUnityLibraryPath:
-      options.androidUnityLibraryPath ?? "node_modules/@bvtter/gluegun/android/unity",
-    androidUnityProjectName: options.androidUnityProjectName ?? ":unityLibrary",
+    android: {
+      enabled: options.android?.enabled ?? true,
+      aarPath: options.android?.aarPath ?? "unity-build/android/unityLibrary-release.aar",
+      libsPath: options.android?.libsPath,
+    },
+    ios: {
+      enabled: options.ios?.enabled ?? false,
+      frameworkPath: options.ios?.frameworkPath ?? "unity-build/ios/UnityFramework.framework",
+      dataPath: options.ios?.dataPath ?? "unity-build/ios/Data",
+    },
   };
 }

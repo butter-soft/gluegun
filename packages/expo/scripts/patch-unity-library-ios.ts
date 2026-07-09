@@ -1,12 +1,16 @@
 /// <reference types="node" />
 
 import fs from "node:fs";
-import path from "node:path";
 
-const rootDir = path.resolve(__dirname, "../../..");
-const iosUnityDir = path.join(rootDir, "packages/expo/ios/UnityFrameworkWrapper/Export");
+import { resolveProjectPath } from "./utils";
 
-export const patchUnityLibraryIos = () => {
+export type PatchUnityLibraryIosOptions = {
+  iosExport?: string;
+};
+
+export const patchUnityLibraryIos = (options: PatchUnityLibraryIosOptions = {}) => {
+  const iosUnityDir = resolveProjectPath(options.iosExport ?? "unity-export/ios");
+
   if (!fs.existsSync(iosUnityDir)) {
     console.warn("[unity:patch][ios] UnityLibrary not found, skipping.");
     return;

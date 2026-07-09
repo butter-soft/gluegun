@@ -32,6 +32,7 @@ English:
 - [Android](docs/en/android.md)
 - [iOS](docs/en/ios.md)
 - [Message Contract](docs/en/message-contract.md)
+- [Consumer App Flow](docs/en/consumer.md)
 - [Troubleshooting](docs/en/troubleshooting.md)
 
 Korean:
@@ -42,6 +43,7 @@ Korean:
 - [Android](docs/ko/android.md)
 - [iOS](docs/ko/ios.md)
 - [메시지 계약](docs/ko/message-contract.md)
+- [Consumer App Flow](docs/ko/consumer.md)
 - [Troubleshooting](docs/ko/troubleshooting.md)
 
 ## Development
@@ -79,12 +81,12 @@ Play the sample scene and confirm the Unity Console logs:
 
 When Android integration is enabled, the Gluegun config plugin raises `android.minSdkVersion` to at least 26 because the exported Unity library requires it.
 
-The current Android verification flow is:
+The verified Android flow for `examples/expo-host` is:
 
 ```bash
+pnpm --filter expo-host run patch-unity
+pnpm --filter expo-host run prepare-unity:android
 pnpm --filter expo-host exec expo prebuild --clean --platform android
-pnpm --filter @bvtter/gluegun run patch-unity
-pnpm --filter @bvtter/gluegun run prepare-unity:android
 pnpm --filter expo-host exec expo run:android
 ```
 
@@ -95,18 +97,18 @@ pnpm --filter expo-host exec expo run:android
 
 ## iOS Verification
 
-The current iOS verification flow is:
+The verified iOS flow for `examples/expo-host` is:
 
 ```bash
-pnpm --filter @bvtter/gluegun run prepare-unity:ios
+pnpm --filter expo-host run prepare-unity:ios
 pnpm --filter expo-host exec expo prebuild --clean --platform ios
 pnpm --filter expo-host exec expo run:ios -d
 ```
 
 Important order difference:
 
-- Android can prepare Unity artifacts after Expo prebuild because Gradle resolves the AAR at build time.
-- iOS must prepare Unity artifacts before Expo prebuild because Expo prebuild runs CocoaPods, and CocoaPods generates copy phases from files present in `UnityFrameworkWrapper/Unity` at install time.
+- Android can prepare Unity build outputs after Expo prebuild because Gradle resolves the AAR at build time.
+- iOS must prepare Unity build outputs before Expo prebuild because Expo prebuild runs CocoaPods, and CocoaPods generates copy phases from files present in `unity-build/ios` at install time.
 
 `examples/expo-host` has verified bidirectional messaging on iOS:
 
@@ -121,3 +123,4 @@ Important order difference:
 - Expo package and Expo host TypeScript checks pass.
 - Android native runtime integration has been verified with bidirectional JSON envelope sample messages.
 - iOS native runtime integration has been verified with bidirectional JSON envelope sample messages.
+- App-owned Unity export/build output paths have been verified for both Android and iOS.

@@ -21,7 +21,7 @@ Missing Unity AAR input
 Fix: build the exported Unity library first. Open the exported Android project in Android Studio:
 
 ```text
-packages/expo/android/unity-export
+examples/expo-host/unity-export/android
 ```
 
 Then run:
@@ -33,7 +33,7 @@ unityLibrary > Tasks > build > assembleRelease
 After `unityLibrary-release.aar` is created, run:
 
 ```bash
-pnpm --filter @bvtter/gluegun run prepare-unity:android
+pnpm --filter expo-host run prepare-unity:android
 ```
 
 ## Android Shows Two Launcher Icons
@@ -41,7 +41,7 @@ pnpm --filter @bvtter/gluegun run prepare-unity:android
 Fix: rebuild the Unity AAR after running the Unity patch. The patch must run after Unity export and before building `unityLibrary-release.aar`:
 
 ```bash
-pnpm --filter @bvtter/gluegun run patch-unity
+pnpm --filter expo-host run patch-unity
 ```
 
 ## iOS Missing UnityFramework.framework
@@ -55,7 +55,7 @@ Missing UnityFramework.framework
 Fix: build the exported `UnityFramework` Xcode scheme in Release for iphoneos, then run:
 
 ```bash
-pnpm --filter @bvtter/gluegun run prepare-unity:ios
+pnpm --filter expo-host run prepare-unity:ios
 ```
 
 ## Expo Plugin Cannot Find Build Output
@@ -85,6 +85,10 @@ Ignored paths include:
 ```text
 examples/expo-host/android/
 examples/expo-host/ios/
+examples/expo-host/unity-export/
+examples/expo-host/unity-build/
+unity-export/
+unity-build/
 packages/expo/android/unity-export/
 packages/expo/android/unity/
 packages/expo/ios/UnityFrameworkWrapper/Export/

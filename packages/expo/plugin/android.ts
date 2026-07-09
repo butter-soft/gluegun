@@ -16,8 +16,9 @@ import { appendCommaSeparatedValue, escapeRegExp, toPosixPath } from "./utils";
 const TOOLS_NAMESPACE = "http://schemas.android.com/tools";
 const ENABLE_ON_BACK_INVOKED_CALLBACK = "android:enableOnBackInvokedCallback";
 const ANDROID_MIN_SDK_VERSION_PROPERTY = "android.minSdkVersion";
+const GLUEGUN_ANDROID_UNITY_DIR_PROPERTY = "gluegun.androidUnityDir";
+const GLUEGUN_ANDROID_UNITY_LIBS_DIR_PROPERTY = "gluegun.androidUnityLibsDir";
 const UNITY_MIN_SDK_VERSION = 26;
-const UNITY_XR_MANIFEST_PROJECT_NAME = ":unityLibrary:xrmanifest.androidlib";
 const LEGACY_UNITY_REACT_NATIVE_PROPERTIES_BLOCK = `subprojects { subproject ->
   if (subproject.path == ':unityLibrary' || subproject.path.startsWith(':unityLibrary:')) {
     subproject.ext.set('newArchEnabled', 'true')
@@ -26,10 +27,10 @@ const LEGACY_UNITY_REACT_NATIVE_PROPERTIES_BLOCK = `subprojects { subproject ->
 }
 `;
 
-const createUnityFlatDirRepositoryBlock = (unityLibsPathFromAndroidRoot: string) => `allprojects {
+const createUnityFlatDirRepositoryBlock = (unityDirsFromAndroidRoot: string[]) => `allprojects {
   repositories {
     flatDir {
-      dirs(new File(rootDir, '${unityLibsPathFromAndroidRoot}'))
+      dirs(${unityDirsFromAndroidRoot.map((dirPath) => `new File(rootDir, '${dirPath}')`).join(", ")})
     }
   }
 }
@@ -41,6 +42,21 @@ const removeLegacyUnityFlatDirRepositories = (contents: string) =>
     "\n",
   );
 
+const removeUnityLibraryFromSettingsGradle = (contents: string) => {
+  let nextContents = contents.replace(
+    /^\s*\/\/ Added by gluegun: include Unity export\s*$\n?/gm,
+    "",
+  );
+
+  for (const name of [":unityLibrary", ":unityLibrary:xrmanifest.androidlib"]) {
+    nextContents = nextContents
+      .replace(createSettingsGradleIncludePattern(name), "")
+      .replace(createSettingsGradleProjectDirPattern(name), "");
+  }
+
+  return nextContents;
+};
+
 const createSettingsGradleIncludePattern = (projectName: string) =>
   new RegExp(`^\\s*include\\s+['"]${escapeRegExp(projectName)}['"]\\s*$\\n?`, "m");
 
@@ -50,35 +66,18 @@ const createSettingsGradleProjectDirPattern = (projectName: string) =>
     "m",
   );
 
-const removeUnityLibraryFromSettingsGradle = (contents: string, projectName: string) => {
-  let nextContents = contents.replace(
-    /^\s*\/\/ Added by gluegun: include Unity export\s*$\n?/gm,
-    "",
-  );
-
-  for (const name of [projectName, UNITY_XR_MANIFEST_PROJECT_NAME]) {
-    nextContents = nextContents
-      .replace(createSettingsGradleIncludePattern(name), "")
-      .replace(createSettingsGradleProjectDirPattern(name), "");
-  }
-
-  return nextContents;
-};
-
 const removeUnityReactNativePropertiesFromProjectBuildGradle = (contents: string) =>
   contents.replace(LEGACY_UNITY_REACT_NATIVE_PROPERTIES_BLOCK, "").replace(/\n{3,}/g, "\n\n");
 
 const addUnityFlatDirRepositoryToProjectBuildGradle = (
   contents: string,
-  unityLibsPathFromAndroidRoot: string,
+  unityDirsFromAndroidRoot: string[],
 ) => {
-  if (contents.includes(`new File(rootDir, '${unityLibsPathFromAndroidRoot}')`)) {
+  if (unityDirsFromAndroidRoot.every((dirPath) => contents.includes(`new File(rootDir, '${dirPath}')`))) {
     return contents;
   }
 
-  return `${contents.trimEnd()}\n\n${createUnityFlatDirRepositoryBlock(
-    unityLibsPathFromAndroidRoot,
-  )}`;
+  return `${contents.trimEnd()}\n\n${createUnityFlatDirRepositoryBlock(unityDirsFromAndroidRoot)}`;
 };
 
 type GradlePropertiesItem = {
@@ -112,21 +111,64 @@ const ensureUnityMinSdkVersion = <TProperty extends GradlePropertiesItem>(
   return properties;
 };
 
+const upsertGradleProperty = <TProperty extends GradlePropertiesItem>(
+  properties: TProperty[],
+  key: string,
+  value: string,
+) => {
+  const existing = properties.find(
+    (property) => property.type === "property" && property.key === key,
+  );
+
+  if (existing) {
+    existing.value = value;
+    return properties;
+  }
+
+  properties.push({ type: "property", key, value } as TProperty);
+  return properties;
+};
+
 const withGluegunAndroid: ConfigPlugin<NormalizedGluegunPluginOptions> = (
   config,
   options,
 ) => {
   config = withGradleProperties(config, (config) => {
+    const unityDirFromAndroidRoot = toPosixPath(
+      path.relative(
+        config.modRequest.platformProjectRoot,
+        path.join(config.modRequest.projectRoot, path.dirname(options.android.aarPath)),
+      ),
+    );
+
     config.modResults = ensureUnityMinSdkVersion(config.modResults);
+    config.modResults = upsertGradleProperty(
+      config.modResults,
+      GLUEGUN_ANDROID_UNITY_DIR_PROPERTY,
+      unityDirFromAndroidRoot,
+    );
+
+    if (options.android.libsPath) {
+      config.modResults = upsertGradleProperty(
+        config.modResults,
+        GLUEGUN_ANDROID_UNITY_LIBS_DIR_PROPERTY,
+        toPosixPath(
+          path.relative(
+            config.modRequest.platformProjectRoot,
+            path.join(config.modRequest.projectRoot, options.android.libsPath),
+          ),
+        ),
+      );
+    }
+
     return config;
   });
 
   config = withProjectBuildGradle(config, (config) => {
-    const unityLibsPathFromAndroidRoot = toPosixPath(
-      path.relative(
-        config.modRequest.platformProjectRoot,
-        path.join(config.modRequest.projectRoot, options.androidUnityLibraryPath),
-      ),
+    const unityDirs = [path.dirname(options.android.aarPath), options.android.libsPath]
+      .filter((value): value is string => Boolean(value));
+    const unityDirsFromAndroidRoot = unityDirs.map((unityDir) =>
+      toPosixPath(path.relative(config.modRequest.platformProjectRoot, path.join(config.modRequest.projectRoot, unityDir))),
     );
 
     config.modResults.contents = removeLegacyUnityFlatDirRepositories(config.modResults.contents);
@@ -135,17 +177,14 @@ const withGluegunAndroid: ConfigPlugin<NormalizedGluegunPluginOptions> = (
     );
     config.modResults.contents = addUnityFlatDirRepositoryToProjectBuildGradle(
       config.modResults.contents,
-      unityLibsPathFromAndroidRoot,
+      unityDirsFromAndroidRoot,
     );
 
     return config;
   });
 
   config = withSettingsGradle(config, (config) => {
-    config.modResults.contents = removeUnityLibraryFromSettingsGradle(
-      config.modResults.contents,
-      options.androidUnityProjectName,
-    );
+    config.modResults.contents = removeUnityLibraryFromSettingsGradle(config.modResults.contents);
 
     return config;
   });

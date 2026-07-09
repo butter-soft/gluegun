@@ -3,18 +3,20 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { assertDirectory, relative, rootDir, validateEntries } from "./utils";
+import { assertDirectory, relative, resolveProjectPath, validateEntries } from "./utils";
 
-const wrapperDir = path.join(rootDir, "packages/expo/ios/UnityFrameworkWrapper");
-const exportDir = path.join(wrapperDir, "Export");
-const outputDir = path.join(wrapperDir, "Unity");
-const unityFrameworkSource = path.join(
-  exportDir,
-  "DerivedData/Unity-iPhone/Build/Products/Release-iphoneos/UnityFramework.framework",
-);
-const dataSource = path.join(exportDir, "Data");
-const unityFrameworkOutput = path.join(outputDir, "UnityFramework.framework");
-const dataOutput = path.join(outputDir, "Data");
+export type PrepareUnityIosOptions = {
+  exportDir?: string;
+  output?: string;
+};
+
+type IosPaths = {
+  outputDir: string;
+  unityFrameworkSource: string;
+  dataSource: string;
+  unityFrameworkOutput: string;
+  dataOutput: string;
+};
 
 const requiredFrameworkEntries = [
   "UnityFramework",
@@ -35,62 +37,73 @@ const requiredDataEntries = [
 const copyDirectory = (source: string, destination: string) =>
   fs.cpSync(source, destination, { recursive: true, force: true, verbatimSymlinks: true });
 
-const validateInputs = () => {
+const validateInputs = (paths: IosPaths) => {
   const helpText = "Build the UnityFramework scheme in Release for iphoneos first.";
 
-  assertDirectory(unityFrameworkSource, "UnityFramework.framework", "[unity:prepare][ios]", helpText);
-  assertDirectory(dataSource, "Unity Data", "[unity:prepare][ios]", helpText);
+  assertDirectory(paths.unityFrameworkSource, "UnityFramework.framework", "[unity:prepare][ios]", helpText);
+  assertDirectory(paths.dataSource, "Unity Data", "[unity:prepare][ios]", helpText);
 
   validateEntries(
-    unityFrameworkSource,
+    paths.unityFrameworkSource,
     requiredFrameworkEntries,
     "UnityFramework.framework",
     "[unity:prepare][ios]",
   );
-  validateEntries(dataSource, requiredDataEntries, "Unity Data", "[unity:prepare][ios]");
+  validateEntries(paths.dataSource, requiredDataEntries, "Unity Data", "[unity:prepare][ios]");
 };
 
-const prepareOutputDir = () => {
-  fs.mkdirSync(outputDir, { recursive: true });
+const prepareOutputDir = (paths: IosPaths) => {
+  fs.mkdirSync(paths.outputDir, { recursive: true });
 
-  for (const outputPath of [unityFrameworkOutput, dataOutput]) {
+  for (const outputPath of [paths.unityFrameworkOutput, paths.dataOutput]) {
     if (fs.existsSync(outputPath)) {
       fs.rmSync(outputPath, { recursive: true, force: true });
     }
   }
 };
 
-const copyArtifacts = () => {
-  copyDirectory(unityFrameworkSource, unityFrameworkOutput);
+const copyArtifacts = (paths: IosPaths) => {
+  copyDirectory(paths.unityFrameworkSource, paths.unityFrameworkOutput);
   console.log(
-    `[unity:prepare][ios] Copied ${relative(unityFrameworkSource)} -> ${relative(unityFrameworkOutput)}`,
+    `[unity:prepare][ios] Copied ${relative(paths.unityFrameworkSource)} -> ${relative(paths.unityFrameworkOutput)}`,
   );
 
-  copyDirectory(dataSource, dataOutput);
-  console.log(`[unity:prepare][ios] Copied ${relative(dataSource)} -> ${relative(dataOutput)}`);
+  copyDirectory(paths.dataSource, paths.dataOutput);
+  console.log(`[unity:prepare][ios] Copied ${relative(paths.dataSource)} -> ${relative(paths.dataOutput)}`);
 };
 
-const validateOutputs = () => {
-  assertDirectory(unityFrameworkOutput, "prepared UnityFramework.framework", "[unity:prepare][ios]");
-  assertDirectory(dataOutput, "prepared Unity Data", "[unity:prepare][ios]");
+const validateOutputs = (paths: IosPaths) => {
+  assertDirectory(paths.unityFrameworkOutput, "prepared UnityFramework.framework", "[unity:prepare][ios]");
+  assertDirectory(paths.dataOutput, "prepared Unity Data", "[unity:prepare][ios]");
 
   validateEntries(
-    unityFrameworkOutput,
+    paths.unityFrameworkOutput,
     requiredFrameworkEntries,
     "prepared UnityFramework.framework",
     "[unity:prepare][ios]",
   );
-  validateEntries(dataOutput, requiredDataEntries, "prepared Unity Data", "[unity:prepare][ios]");
+  validateEntries(paths.dataOutput, requiredDataEntries, "prepared Unity Data", "[unity:prepare][ios]");
 };
 
-export const prepareUnityIos = (): void => {
-  validateInputs();
-  prepareOutputDir();
-  copyArtifacts();
-  validateOutputs();
+export const prepareUnityIos = (options: PrepareUnityIosOptions = {}): void => {
+  const exportDir = resolveProjectPath(options.exportDir ?? "unity-export/ios");
+  const outputDir = resolveProjectPath(options.output ?? "unity-build/ios");
+  const paths: IosPaths = {
+    outputDir,
+    unityFrameworkSource: path.join(
+      exportDir,
+      "DerivedData/Unity-iPhone/Build/Products/Release-iphoneos/UnityFramework.framework",
+    ),
+    dataSource: path.join(exportDir, "Data"),
+    unityFrameworkOutput: path.join(outputDir, "UnityFramework.framework"),
+    dataOutput: path.join(outputDir, "Data"),
+  };
+
+  validateInputs(paths);
+  prepareOutputDir(paths);
+  copyArtifacts(paths);
+  validateOutputs(paths);
   console.log(
     `[unity:prepare][ios] Prepared UnityFramework.framework and Data in ${relative(outputDir)}`,
   );
 };
-
-prepareUnityIos();

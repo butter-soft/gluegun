@@ -3,15 +3,11 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const rootDir = path.resolve(__dirname, "../../..");
-const unityBuildGradlePath = path.join(
-  rootDir,
-  "packages/expo/android/unity-export/unityLibrary/build.gradle",
-);
-const unityManifestPath = path.join(
-  rootDir,
-  "packages/expo/android/unity-export/unityLibrary/src/main/AndroidManifest.xml",
-);
+import { resolveProjectPath } from "./utils";
+
+export type PatchUnityLibraryAndroidOptions = {
+  androidExport?: string;
+};
 
 const unityPropsBlock = `def unityPropsFile = file("\${projectDir}/../gradle.properties")
 if (unityPropsFile.exists()) {
@@ -27,12 +23,19 @@ if (unityPropsFile.exists()) {
 
 const unityStreamingAssetsBlock = `def unityStreamingAssets = project.findProperty("unityStreamingAssets") ?: ""\n`;
 
-export function patchUnityLibraryAndroid(): void {
-  patchUnityLibraryBuildGradle();
-  patchUnityLibraryManifest();
+export function patchUnityLibraryAndroid(options: PatchUnityLibraryAndroidOptions = {}): void {
+  const unityExportDir = resolveProjectPath(options.androidExport ?? "unity-export/android");
+  const unityBuildGradlePath = path.join(unityExportDir, "unityLibrary/build.gradle");
+  const unityManifestPath = path.join(
+    unityExportDir,
+    "unityLibrary/src/main/AndroidManifest.xml",
+  );
+
+  patchUnityLibraryBuildGradle(unityBuildGradlePath);
+  patchUnityLibraryManifest(unityManifestPath);
 }
 
-const patchUnityLibraryBuildGradle = () => {
+const patchUnityLibraryBuildGradle = (unityBuildGradlePath: string) => {
   if (!fs.existsSync(unityBuildGradlePath)) {
     console.warn(
       "[unity:patch][android] unityLibrary build.gradle not found, skipping.",
@@ -69,7 +72,7 @@ const patchUnityLibraryBuildGradle = () => {
   }
 };
 
-const patchUnityLibraryManifest = () => {
+const patchUnityLibraryManifest = (unityManifestPath: string) => {
   if (!fs.existsSync(unityManifestPath)) {
     console.warn("[unity:patch][android] unityLibrary AndroidManifest.xml not found, skipping.");
     return;

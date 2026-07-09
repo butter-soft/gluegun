@@ -7,6 +7,7 @@
     "build:expo-plugin": "pnpm --filter @bvtter/gluegun run build:plugin",
     "check:expo": "pnpm --filter @bvtter/gluegun exec tsc --noEmit",
     "check:expo-host": "pnpm --filter expo-host exec tsc --noEmit",
-    "check": "pnpm run build:expo-plugin && pnpm run check:expo && pnpm run check:expo-host"
+    "build:expo-scripts": "pnpm --filter @bvtter/gluegun run build:scripts",
+    "check": "pnpm run build:expo-plugin && pnpm run build:expo-scripts && pnpm run check:expo && pnpm run check:expo-host"
   }
 }

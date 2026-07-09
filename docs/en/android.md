@@ -1,12 +1,12 @@
 # Android
 
-Android has been verified with `examples/unity-sender` and `examples/expo-host`.
+Android has been verified with `examples/unity-sender` and `examples/expo-host`, including app-owned `unity-export/android` and `unity-build/android` paths.
 
 ## Requirements
 
 - Android `minSdkVersion` 26 or higher
 - Unity Android export built as a Unity Library
-- `unityLibrary-release.aar` prepared into `packages/expo/android/unity`
+- `unityLibrary-release.aar` prepared into app-owned `unity-build/android`
 
 When Android integration is enabled, the Gluegun config plugin raises `android.minSdkVersion` to at least 26.
 
@@ -15,13 +15,13 @@ When Android integration is enabled, the Gluegun config plugin raises `android.m
 In Unity Editor, export the Android project to:
 
 ```text
-packages/expo/android/unity-export
+examples/expo-host/unity-export/android
 ```
 
 Expected export shape:
 
 ```text
-packages/expo/android/unity-export/
+examples/expo-host/unity-export/android/
   unityLibrary/
   launcher/
   settings.gradle
@@ -34,7 +34,7 @@ packages/expo/android/unity-export/
 Run from the repository root:
 
 ```bash
-pnpm --filter @bvtter/gluegun run patch-unity
+pnpm --filter expo-host run patch-unity
 ```
 
 The patch removes app-launcher behavior and adjusts the exported Unity library for embedding.
@@ -44,7 +44,7 @@ The patch removes app-launcher behavior and adjusts the exported Unity library f
 Recommended: open the exported Android project in Android Studio:
 
 ```text
-packages/expo/android/unity-export
+examples/expo-host/unity-export/android
 ```
 
 Then run the Gradle task:
@@ -56,7 +56,7 @@ unityLibrary > Tasks > build > assembleRelease
 Expected output:
 
 ```text
-packages/expo/android/unity-export/unityLibrary/build/outputs/aar/unityLibrary-release.aar
+examples/expo-host/unity-export/android/unityLibrary/build/outputs/aar/unityLibrary-release.aar
 ```
 
 This repository currently documents the Android Studio flow because the verified Unity `6000.5.0f1` Android export did not include a Gradle wrapper.
@@ -66,7 +66,7 @@ This repository currently documents the Android Studio flow because the verified
 Run from the repository root:
 
 ```bash
-pnpm --filter @bvtter/gluegun run prepare-unity:android
+pnpm --filter expo-host run prepare-unity:android
 ```
 
 This copies:
@@ -77,12 +77,12 @@ This copies:
 Output:
 
 ```text
-packages/expo/android/unity/
+examples/expo-host/unity-build/android/
 ```
 
 ## Run Expo Host
 
-Android can prepare Unity artifacts after Expo prebuild because Gradle resolves the AAR at build time.
+Android resolves the Unity AAR during Gradle build. Preparing the AAR before prebuild is the simplest verified flow, but it only needs to exist before `expo run:android` or a release build.
 
 ```bash
 pnpm --filter expo-host exec expo prebuild --clean --platform android
@@ -93,6 +93,7 @@ Expected result:
 
 ```text
 unity.ready: hello from unity-sender
+unity.pong: hello from expo-host
 ```
 
 shown in the Expo host overlay.
@@ -102,6 +103,6 @@ shown in the Expo host overlay.
 Do not commit:
 
 ```text
-packages/expo/android/unity-export/
-packages/expo/android/unity/
+examples/expo-host/unity-export/
+examples/expo-host/unity-build/
 ```

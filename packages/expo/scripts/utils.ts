@@ -3,11 +3,13 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export const rootDir = path.resolve(__dirname, "../../..");
+const projectRoot = process.cwd();
 
-export const relative = (filePath: string) => path.relative(rootDir, filePath);
+export const relative = (filePath: string) => path.relative(projectRoot, filePath);
 
 export const formatList = (entries: string[]) => entries.map((entry) => `  - ${entry}`).join("\n");
+
+export const resolveProjectPath = (value: string) => path.resolve(projectRoot, value);
 
 export const assertDirectory = (dirPath: string, label: string, prefix: string, helpText = "") => {
   if (!fs.existsSync(dirPath) || !fs.statSync(dirPath).isDirectory()) {

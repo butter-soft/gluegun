@@ -7,15 +7,19 @@ group = 'dev.buttersoft.gluegun'
 version = '0.1.0'
 
 dependencies {
-  def unityDir = file("${projectDir}/unity")
+  def unityPath = { value -> new File(rootProject.projectDir, value) }
+  def unityDir = project.findProperty("gluegun.androidUnityDir") ? unityPath(project.findProperty("gluegun.androidUnityDir")) : file("${projectDir}/unity")
+  def unityLibsDir = project.findProperty("gluegun.androidUnityLibsDir") ? unityPath(project.findProperty("gluegun.androidUnityLibsDir")) : null
   def unityLibraryAar = file("${unityDir}/unityLibrary-release.aar")
 
   if (!unityLibraryAar.exists()) {
-    throw new GradleException("Missing Unity AAR at ${unityLibraryAar}. Build or copy Unity AAR artifacts before building Gluegun.")
+    throw new GradleException("Missing Unity AAR at ${unityLibraryAar}. Build or copy Unity build outputs before building Gluegun.")
   }
 
-  unityDir.listFiles({ file -> file.name.endsWith('.aar') } as FileFilter).sort().each { aarFile ->
-    api(name: aarFile.name.replaceFirst(/\.aar$/, ''), ext: 'aar')
+  [unityDir, unityLibsDir].findAll { it != null && it.exists() }.each { aarDir ->
+    aarDir.listFiles({ file -> file.name.endsWith('.aar') } as FileFilter).sort().each { aarFile ->
+      api(name: aarFile.name.replaceFirst(/\.aar$/, ''), ext: 'aar')
+    }
   }
 }
 
@@ -32,6 +36,11 @@ android {
 
 repositories {
   flatDir {
-    dirs "${projectDir}/unity"
+    def unityPath = { value -> new File(rootProject.projectDir, value) }
+    def dirsToUse = [project.findProperty("gluegun.androidUnityDir") ? unityPath(project.findProperty("gluegun.androidUnityDir")) : file("${projectDir}/unity")]
+    if (project.findProperty("gluegun.androidUnityLibsDir")) {
+      dirsToUse.add(unityPath(project.findProperty("gluegun.androidUnityLibsDir")))
+    }
+    dirs dirsToUse
   }
 }

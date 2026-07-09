@@ -21,7 +21,7 @@ Missing Unity AAR input
 해결: exported Unity library를 먼저 빌드합니다. exported Android project를 Android Studio로 엽니다:
 
 ```text
-packages/expo/android/unity-export
+examples/expo-host/unity-export/android
 ```
 
 그 다음 실행합니다:
@@ -33,7 +33,7 @@ unityLibrary > Tasks > build > assembleRelease
 `unityLibrary-release.aar`가 생성된 뒤 실행합니다:
 
 ```bash
-pnpm --filter @bvtter/gluegun run prepare-unity:android
+pnpm --filter expo-host run prepare-unity:android
 ```
 
 ## Android Launcher Icon이 2개 보임
@@ -41,7 +41,7 @@ pnpm --filter @bvtter/gluegun run prepare-unity:android
 해결: Unity patch를 실행한 뒤 Unity AAR을 다시 빌드합니다. patch는 Unity export 이후, `unityLibrary-release.aar` 빌드 전에 실행해야 합니다:
 
 ```bash
-pnpm --filter @bvtter/gluegun run patch-unity
+pnpm --filter expo-host run patch-unity
 ```
 
 ## iOS Missing UnityFramework.framework
@@ -55,7 +55,7 @@ Missing UnityFramework.framework
 해결: exported `UnityFramework` Xcode scheme을 Release for iphoneos로 빌드한 뒤 실행합니다:
 
 ```bash
-pnpm --filter @bvtter/gluegun run prepare-unity:ios
+pnpm --filter expo-host run prepare-unity:ios
 ```
 
 ## Expo Plugin Cannot Find Build Output
@@ -85,6 +85,10 @@ ignore 대상 경로:
 ```text
 examples/expo-host/android/
 examples/expo-host/ios/
+examples/expo-host/unity-export/
+examples/expo-host/unity-build/
+unity-export/
+unity-build/
 packages/expo/android/unity-export/
 packages/expo/android/unity/
 packages/expo/ios/UnityFrameworkWrapper/Export/

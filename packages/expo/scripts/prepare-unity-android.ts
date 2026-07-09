@@ -3,21 +3,16 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { formatList, relative, rootDir } from "./utils";
+import { formatList, relative, resolveProjectPath } from "./utils";
 
-const androidDir = path.join(rootDir, "packages/expo/android");
-const unityExportDir = path.join(androidDir, "unity-export");
-const unityLibraryDir = path.join(unityExportDir, "unityLibrary");
-const outputDir = path.join(androidDir, "unity");
+export type PrepareUnityAndroidOptions = {
+  exportDir?: string;
+  output?: string;
+};
 
 type Artifact = {
   name: string;
   source: string;
-};
-
-const unityLibraryArtifact: Artifact = {
-  name: "unityLibrary-release.aar",
-  source: path.join(unityLibraryDir, "build/outputs/aar/unityLibrary-release.aar"),
 };
 
 const requiredUnityLibraryEntries = [
@@ -30,18 +25,26 @@ const requiredUnityLibraryEntries = [
   "jni/arm64-v8a/libmain.so",
 ];
 
-export const prepareUnityAndroid = () => {
-  const artifacts = collectArtifacts();
-  validateInputs();
-  prepareOutputDir();
-  copyArtifacts(artifacts);
-  validateOutputs(artifacts);
+export const prepareUnityAndroid = (options: PrepareUnityAndroidOptions = {}) => {
+  const unityExportDir = resolveProjectPath(options.exportDir ?? "unity-export/android");
+  const unityLibraryDir = path.join(unityExportDir, "unityLibrary");
+  const outputDir = resolveProjectPath(options.output ?? "unity-build/android");
+  const unityLibraryArtifact: Artifact = {
+    name: "unityLibrary-release.aar",
+    source: path.join(unityLibraryDir, "build/outputs/aar/unityLibrary-release.aar"),
+  };
+  const artifacts = collectArtifacts(unityLibraryDir, unityLibraryArtifact);
+
+  validateInputs(unityExportDir, unityLibraryArtifact);
+  prepareOutputDir(outputDir);
+  copyArtifacts(outputDir, artifacts);
+  validateOutputs(outputDir, artifacts);
   console.log(
     `[unity:prepare][android] Prepared ${artifacts.length} AAR artifacts in ${relative(outputDir)}`,
   );
 };
 
-const collectArtifacts = (): Artifact[] => {
+const collectArtifacts = (unityLibraryDir: string, unityLibraryArtifact: Artifact): Artifact[] => {
   const libsDir = path.join(unityLibraryDir, "libs");
   const libraryArtifacts = fs.existsSync(libsDir)
     ? fs
@@ -54,20 +57,20 @@ const collectArtifacts = (): Artifact[] => {
   return [unityLibraryArtifact, ...libraryArtifacts];
 };
 
-const validateInputs = () => {
+const validateInputs = (unityExportDir: string, unityLibraryArtifact: Artifact) => {
   if (!fs.existsSync(unityLibraryArtifact.source)) {
     throw new Error(
       `[unity:prepare][android] Missing Unity AAR input:\n${formatList([
         relative(unityLibraryArtifact.source),
       ])}\n` +
-        "Build :unityLibrary:assembleRelease from packages/expo/android/unity-export first.",
+        `Build :unityLibrary:assembleRelease from ${relative(unityExportDir)} first.`,
     );
   }
 
-  validateUnityLibraryAar();
+  validateUnityLibraryAar(unityLibraryArtifact);
 };
 
-const validateUnityLibraryAar = () => {
+const validateUnityLibraryAar = (unityLibraryArtifact: Artifact) => {
   const aar = fs.readFileSync(unityLibraryArtifact.source);
   const missingEntries = requiredUnityLibraryEntries.filter(
     (entry) => !aar.includes(Buffer.from(entry)),
@@ -82,7 +85,7 @@ const validateUnityLibraryAar = () => {
   }
 };
 
-const prepareOutputDir = () => {
+const prepareOutputDir = (outputDir: string) => {
   fs.mkdirSync(outputDir, { recursive: true });
 
   for (const entry of fs.readdirSync(outputDir)) {
@@ -92,7 +95,7 @@ const prepareOutputDir = () => {
   }
 };
 
-const copyArtifacts = (artifacts: Artifact[]) => {
+const copyArtifacts = (outputDir: string, artifacts: Artifact[]) => {
   for (const artifact of artifacts) {
     const outputPath = path.join(outputDir, artifact.name);
     fs.copyFileSync(artifact.source, outputPath);
@@ -102,7 +105,7 @@ const copyArtifacts = (artifacts: Artifact[]) => {
   }
 };
 
-const validateOutputs = (artifacts: Artifact[]) => {
+const validateOutputs = (outputDir: string, artifacts: Artifact[]) => {
   const missing = artifacts.filter(
     (artifact) => !fs.existsSync(path.join(outputDir, artifact.name)),
   );
@@ -115,5 +118,3 @@ const validateOutputs = (artifacts: Artifact[]) => {
     );
   }
 };
-
-prepareUnityAndroid();
